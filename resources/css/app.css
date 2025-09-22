@@ -1,0 +1,85 @@
+@import 'fo-scheduling.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --primary: #17418A;
+}
+
+/* Target badges containing specific role text */
+[data-column="roles\\.name"] .fi-badge span:contains("Super Admin") {
+    @apply bg-red-500 text-white;
+}
+
+[data-column="roles\\.name"] .fi-badge span:contains("Secretariat") {
+    @apply bg-blue-500 text-white;
+}
+
+[data-column="roles\\.name"] .fi-badge span:contains("Minister of Finance") {
+    @apply bg-pink-500 text-white;
+}
+
+[data-column="roles\\.name"] .fi-badge span:contains("CSPP") {
+    @apply bg-teal-500 text-white;
+}
+
+/* Hide table summary rows - Comprehensive approach */
+.fi-ta-summary,
+.fi-ta-summary-row,
+[data-summary],
+.filament-tables-summary-row,
+.filament-tables-summary,
+.fi-ta-summary-header,
+.fi-ta-summary-footer,
+tfoot .fi-ta-summary,
+tfoot tr:has(.fi-ta-summary),
+/* Additional Filament 3.x summary selectors */
+.fi-ta-summary-query,
+.fi-ta-summary-ctn,
+.fi-table-summary,
+.fi-table-summary-row,
+tfoot.fi-ta-summary,
+tfoot tr[data-summary="true"],
+tbody tr[data-summary],
+/* Target specific summary content */
+tfoot tr:contains("This page"),
+tfoot tr:contains("All "),
+tfoot tr:contains("Summary"),
+/* Target rows with summary classes or attributes */
+tr[class*="summary"],
+tr[data-type="summary"],
+.summary-row,
+.table-summary {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Remove hover effect on table rows */
+.fi-ta tbody tr:hover {
+    background-color: transparent !important;
+}
+
+.fi-ta tbody tr:hover td {
+    background-color: transparent !important;
+}
+
+/* Filament table row hover override */
+.fi-ta-row:hover {
+    background-color: transparent !important;
+}
+
+/* Action buttons for light theme - make them black */
+.fi-ta-actions .fi-ac-btn-action,
+.fi-ta-actions .fi-dropdown-trigger {
+    color: black !important;
+}
+
+/* Action buttons for dark theme - make them white */
+.dark .fi-ta-actions .fi-ac-btn-action,
+.dark .fi-ta-actions .fi-dropdown-trigger {
+    color: white !important;
+}
